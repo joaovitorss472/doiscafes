@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dois Cafés: café preto e café com leite artesanais com interface acessível.">
   <title>Dois Cafés | A simplicidade do café perfeito</title>
 
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 
@@ -14,20 +15,20 @@
     <div class="container header-content">
       <div class="header-left">
         <a href="#home" class="logo-link" data-nav="menu" aria-label="Página inicial Dois Cafés">
-          <img src="assets/doiscafeslogo.svg" alt="Dois Cafés" class="logo-svg">
+          <img src="assets/doiscafeslogo.svg" alt="Dois Cafés" width="48" height="48" class="logo-svg">
         </a>
 
         <nav class="main-nav" aria-label="Navegação principal">
           <ul class="nav-list">
             <li>
               <a href="#home" class="nav-link active" data-nav="menu" aria-current="page">
-                <img src="assets/home.svg" alt="" aria-hidden="true" class="nav-svg-icon">
+                <img src="assets/home.svg" alt="" width="24" height="24" aria-hidden="true" class="nav-svg-icon">
                 <span>Home</span>
               </a>
             </li>
             <li>
               <a href="#produtos" class="nav-link" data-nav="products">
-                <img src="assets/produto.svg" alt="" aria-hidden="true" class="nav-svg-icon">
+                <img src="assets/produto.svg" alt="" width="24" height="24" aria-hidden="true" class="nav-svg-icon">
                 <span>Produtos</span>
               </a>
             </li>
@@ -43,7 +44,7 @@
           aria-label="Alternar para modo escuro"
           aria-pressed="false"
         >
-          <img id="theme-icon-img" src="assets/toggleoff.svg" alt="" aria-hidden="true" class="header-svg-icon">
+          <img id="theme-icon-img" src="assets/toggleoff.svg" alt="" width="22" height="22" aria-hidden="true" class="header-svg-icon">
         </button>
 
         <div class="a11y-menu-wrapper">
@@ -55,7 +56,7 @@
             aria-expanded="false"
             aria-controls="a11y-quick-panel"
           >
-            <img src="assets/acessibilidade.svg" alt="" aria-hidden="true" class="header-svg-icon">
+            <img src="assets/acessibilidade.svg" alt="" width="22" height="22" aria-hidden="true" class="header-svg-icon">
           </button>
 
           <div
@@ -115,11 +116,7 @@
           aria-haspopup="dialog"
           aria-controls="cart-modal"
         >
-          <svg class="ui-svg-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="9" cy="20" r="1.5" />
-            <circle cx="18" cy="20" r="1.5" />
-            <path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.5L22 7H6" />
-          </svg>
+          <img src="assets/shopping_cart.svg" alt="" width="22" height="22" aria-hidden="true" class="header-svg-icon">
           <span class="cart-count" aria-live="polite">0</span>
         </button>
       </div>
@@ -146,7 +143,9 @@
           <article class="product-card" data-product-id="cafe-preto">
             <div class="product-image-container">
               <img
-                src="/images/cafe.jpeg"
+                src="images/cafe.jpeg"
+                width="420"
+                height="230"
                 alt="Xícara preta com café preto ao lado de uma xícara com café com leite sobre mesa de madeira"
                 class="product-img"
               >
@@ -197,6 +196,8 @@
             <div class="product-image-container">
               <img
                 src="images/cafe.jpeg"
+                width="420"
+                height="230"
                 alt="Xícara pontilhada com café com leite e arte de coração sobre mesa de madeira"
                 class="product-img"
               >
@@ -269,7 +270,7 @@
 
       <div class="details-layout">
         <div class="details-media">
-          <img id="detail-img" src="cafe.jpeg" alt="" class="details-img">
+          <img id="detail-img" src="images/cafe.jpeg" width="406" height="380" alt="" class="details-img">
         </div>
 
         <div class="details-content">
@@ -481,7 +482,7 @@
   <footer class="site-footer">
     <div class="container footer-content">
       <div class="footer-brand">
-        <img src="doiscafeslogo.svg" alt="Dois Cafés" class="logo-svg">
+        <img src="assets/doiscafeslogo.svg" alt="Dois Cafés" width="40" height="40" class="logo-svg">
       </div>
       <p>&copy; 2026 Dois Cafés. Acessibilidade levada a sério. Feito com 🤎.</p>
     </div>

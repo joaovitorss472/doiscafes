@@ -219,11 +219,16 @@ html[data-strong-focus="true"] :focus-visible {
   padding: 0 var(--spacing-sm);
 }
 
-.material-symbols-outlined {
-  font-size: 22px;
-  line-height: 1;
-  vertical-align: middle;
-  user-select: none;
+.ui-svg-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: block;
 }
 
 /* ==========================================================================
@@ -271,8 +276,9 @@ html[data-strong-focus="true"] :focus-visible {
   transition: filter var(--transition-theme);
 }
 
+/* Inverte os traços escuros da logo para creme no modo escuro preservando as xícaras */
 [data-theme="dark"] .logo-svg {
-  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.1)) brightness(2.2);
+  filter: invert(1) hue-rotate(180deg) brightness(1.05);
 }
 
 .nav-list {
@@ -295,18 +301,50 @@ html[data-strong-focus="true"] :focus-visible {
   border-radius: var(--radius-default);
 }
 
-.nav-link .material-symbols-outlined {
-  font-size: 24px;
+.nav-svg-icon {
+  width: 24px;
+  height: 24px;
   margin-bottom: 2px;
+  display: block;
+  opacity: 0.78;
+  transition: filter var(--transition-state), opacity var(--transition-state);
+}
+
+.nav-link:hover .nav-svg-icon,
+.nav-link.active .nav-svg-icon {
+  opacity: 1;
+}
+
+.header-svg-icon {
+  width: 22px;
+  height: 22px;
+  display: block;
+  transition: filter var(--transition-state);
+}
+
+/* Ícones brancos no hover dos botões do cabeçalho no modo claro */
+.btn-icon:hover .header-svg-icon,
+.btn-icon[aria-expanded="true"] .header-svg-icon,
+.btn-cart:hover .header-svg-icon {
+  filter: brightness(0) invert(1);
+}
+
+/* Ícones creme no modo escuro */
+[data-theme="dark"] .nav-svg-icon,
+[data-theme="dark"] .header-svg-icon {
+  filter: brightness(0) invert(0.95) sepia(0.08) saturate(0.5);
+}
+
+/* Ícones espresso no hover dos botões do cabeçalho no modo escuro */
+[data-theme="dark"] .btn-icon:hover .header-svg-icon,
+[data-theme="dark"] .btn-icon[aria-expanded="true"] .header-svg-icon,
+[data-theme="dark"] .btn-cart:hover .header-svg-icon {
+  filter: brightness(0) saturate(100%) invert(13%) sepia(28%) saturate(1350%) hue-rotate(349deg);
 }
 
 .nav-link:hover,
 .nav-link.active {
   color: var(--on-surface);
-}
-
-.nav-link.active .material-symbols-outlined {
-  font-variation-settings: 'FILL' 1;
 }
 
 /* Botões Circulares e Pílula do Header */
@@ -607,6 +645,7 @@ html[data-strong-focus="true"] :focus-visible {
   font-weight: 600;
   color: var(--on-surface);
   background: transparent;
+  appearance: textfield;
   -moz-appearance: textfield;
 }
 
@@ -1024,13 +1063,7 @@ html[data-strong-focus="true"] :focus-visible {
 
 .footer-brand .logo-svg {
   height: 40px;
-  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.1)) brightness(2.2);
-}
-
-.footer-heart {
-  font-size: 18px;
-  color: #E8BF9D;
-  font-variation-settings: 'FILL' 1;
+  filter: invert(1) hue-rotate(180deg) brightness(1.05);
 }
 
 /* ==========================================================================
