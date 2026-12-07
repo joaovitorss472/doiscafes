@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light" data-text-size="default">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dois Cafés | A simplicidade do café perfeito</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-content">
+      <div class="header-left">
+        <a href="#home" class="logo-link" data-nav="menu" aria-label="Página inicial Dois Cafés">
+          <img src="assets/doiscafeslogo.svg" alt="Dois Cafés" class="logo-svg">
+        </a>
+
+        <nav class="main-nav" aria-label="Navegação principal">
+          <ul class="nav-list">
+            <li>
+              <a href="#home" class="nav-link active" data-nav="menu" aria-current="page">
+                <img src="assets/home.svg" alt="" aria-hidden="true" class="nav-svg-icon">
+                <span>Home</span>
+              </a>
+            </li>
+            <li>
+              <a href="#produtos" class="nav-link" data-nav="products">
+                <img src="assets/produto.svg" alt="" aria-hidden="true" class="nav-svg-icon">
+                <span>Produtos</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <button
+          id="theme-toggle"
+          class="btn-icon"
+          type="button"
+          aria-label="Alternar para modo escuro"
+          aria-pressed="false"
+        >
+          <img id="theme-icon-img" src="assets/toggleoff.svg" alt="" aria-hidden="true" class="header-svg-icon">
+        </button>
+
+        <div class="a11y-menu-wrapper">
+          <button
+            id="a11y-quick-toggle"
+            class="btn-icon"
+            type="button"
+            aria-label="Abrir opções rápidas de acessibilidade"
+            aria-expanded="false"
+            aria-controls="a11y-quick-panel"
+          >
+            <img src="assets/acessibilidade.svg" alt="" aria-hidden="true" class="header-svg-icon">
+          </button>
+
+          <div
+            id="a11y-quick-panel"
+            class="a11y-quick-panel"
+            role="region"
+            aria-label="Atalhos de acessibilidade"
+            hidden
+          >
+            <div class="quick-panel-header">
+              <span class="quick-panel-title">Acessibilidade</span>
+              <button
+                type="button"
+                id="a11y-quick-close"
+                class="btn-icon-sm"
+                aria-label="Fechar painel rápido de acessibilidade"
+              >
+                <svg class="ui-svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M18 6L6 18M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="quick-panel-list">
+              <label class="switch-row">
+                <span>Modo escuro</span>
+                <input type="checkbox" class="coffee-switch" data-a11y-sync="darkMode">
+              </label>
+
+              <label class="switch-row">
+                <span>Alto contraste</span>
+                <input type="checkbox" class="coffee-switch" data-a11y-sync="highContrast">
+              </label>
+
+              <label class="switch-row">
+                <span>Texto ampliado</span>
+                <input type="checkbox" class="coffee-switch" data-a11y-sync="largeTextQuick">
+              </label>
+
+              <label class="switch-row">
+                <span>Reduzir movimento</span>
+                <input type="checkbox" class="coffee-switch" data-a11y-sync="reducedMotion">
+              </label>
+            </div>
+
+            <button type="button" id="open-a11y-view" class="btn-secondary btn-block">
+              Preferências completas
+            </button>
+          </div>
+        </div>
+
+        <button
+          id="cart-toggle"
+          class="btn-cart"
+          type="button"
+          aria-label="Abrir carrinho de compras"
+          aria-haspopup="dialog"
+          aria-controls="cart-modal"
+        >
+          <svg class="ui-svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="9" cy="20" r="1.5" />
+            <circle cx="18" cy="20" r="1.5" />
+            <path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.5L22 7H6" />
+          </svg>
+          <span class="cart-count" aria-live="polite">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="status-toast" class="status-toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- =====================================================================
+         TELA 1: MENU (Dois Cafés — Menu)
+         ===================================================================== -->
+    <div id="view-menu" class="view-section">
+      <section id="home" class="hero">
+        <h1 class="hero-title">A simplicidade do café perfeito.</h1>
+        <p class="hero-subtitle">Sem complicações. Escolha o seu e aproveite o momento.</p>
+      </section>
+
+      <section id="produtos" class="menu-section" aria-labelledby="menu-title">
+        <h2 id="menu-title" class="sr-only">Nosso Menu</h2>
+
+        <div class="menu-grid">
+          <!-- Card 1: Café Preto -->
+          <article class="product-card" data-product-id="cafe-preto">
+            <div class="product-image-container">
+              <img
+                src="/images/cafe.jpeg"
+                alt="Xícara preta com café preto ao lado de uma xícara com café com leite sobre mesa de madeira"
+                class="product-img"
+              >
+            </div>
+
+            <div class="product-info">
+              <h3 class="product-name">Café Preto</h3>
+              <p class="product-desc">Grãos selecionados, torra média e sabor intenso.</p>
+              <span class="product-price">R$ 5,00</span>
+            </div>
+
+            <div class="product-actions">
+              <div class="quantity-selector">
+                <button type="button" class="btn-qty" data-action="decrease" aria-label="Diminuir quantidade de Café Preto">-</button>
+                <input
+                  type="number"
+                  class="qty-input"
+                  value="1"
+                  min="1"
+                  max="10"
+                  aria-label="Quantidade de Café Preto"
+                >
+                <button type="button" class="btn-qty" data-action="increase" aria-label="Aumentar quantidade de Café Preto">+</button>
+              </div>
+
+              <div class="card-button-group">
+                <button
+                  type="button"
+                  class="btn-secondary btn-details"
+                  data-product-id="cafe-preto"
+                >
+                  Detalhes
+                </button>
+                <button
+                  type="button"
+                  class="btn-primary btn-add-cart"
+                  data-product-id="cafe-preto"
+                  aria-label="Adicionar Café Preto ao carrinho"
+                >
+                  Adicionar
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Café com Leite -->
+          <article class="product-card" data-product-id="cafe-com-leite">
+            <div class="product-image-container">
+              <img
+                src="images/cafe.jpeg"
+                alt="Xícara pontilhada com café com leite e arte de coração sobre mesa de madeira"
+                class="product-img"
+              >
+            </div>
+
+            <div class="product-info">
+              <h3 class="product-name">Café com Leite</h3>
+              <p class="product-desc">O equilíbrio perfeito entre o nosso espresso e leite vaporizado.</p>
+              <span class="product-price">R$ 7,50</span>
+            </div>
+
+            <div class="product-actions">
+              <div class="quantity-selector">
+                <button type="button" class="btn-qty" data-action="decrease" aria-label="Diminuir quantidade de Café com Leite">-</button>
+                <input
+                  type="number"
+                  class="qty-input"
+                  value="1"
+                  min="1"
+                  max="10"
+                  aria-label="Quantidade de Café com Leite"
+                >
+                <button type="button" class="btn-qty" data-action="increase" aria-label="Aumentar quantidade de Café com Leite">+</button>
+              </div>
+
+              <div class="card-button-group">
+                <button
+                  type="button"
+                  class="btn-secondary btn-details"
+                  data-product-id="cafe-com-leite"
+                >
+                  Detalhes
+                </button>
+                <button
+                  type="button"
+                  class="btn-primary btn-add-cart"
+                  data-product-id="cafe-com-leite"
+                  aria-label="Adicionar Café com Leite ao carrinho"
+                >
+                  Adicionar
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- =====================================================================
+         TELA 2: DETALHES DO PRODUTO (Dois Cafés — Product Details)
+         ===================================================================== -->
+    <section id="view-details" class="view-section details-view" aria-labelledby="detail-title" hidden>
+      <div class="view-topbar">
+        <button type="button" class="btn-back" data-back-menu>
+          <svg class="ui-svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+          <span>Voltar ao menu</span>
+        </button>
+
+        <div class="product-switcher" role="group" aria-label="Alternar entre os cafés">
+          <button type="button" class="pill-tab active" data-switch-product="cafe-preto" aria-pressed="true">
+            Café Preto
+          </button>
+          <button type="button" class="pill-tab" data-switch-product="cafe-com-leite" aria-pressed="false">
+            Café com Leite
+          </button>
+        </div>
+      </div>
+
+      <div class="details-layout">
+        <div class="details-media">
+          <img id="detail-img" src="cafe.jpeg" alt="" class="details-img">
+        </div>
+
+        <div class="details-content">
+          <h1 id="detail-title" class="details-title">Café Preto</h1>
+          <p id="detail-price" class="details-price">R$ 5,00</p>
+          <p id="detail-desc" class="details-desc">
+            Grãos selecionados 100% arábica, torra média equilibrada e extração limpa que preserva notas naturais de chocolate e caramelo.
+          </p>
+
+          <dl class="specs-grid" aria-label="Especificações do café">
+            <div class="spec-item">
+              <dt>Origem</dt>
+              <dd id="detail-origin">Sul de Minas, Brasil</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Torra</dt>
+              <dd id="detail-roast">Média Artesanal</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Volume</dt>
+              <dd id="detail-volume">180 ml</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Preparo</dt>
+              <dd id="detail-brew">Filtrado na hora</dd>
+            </div>
+          </dl>
+
+          <fieldset class="sweetness-fieldset">
+            <legend class="fieldset-legend">Adoçamento</legend>
+            <div class="sweetness-options">
+              <label class="coffee-radio-pill">
+                <input type="radio" name="sweetness" value="Sem açúcar" checked>
+                <span>Sem açúcar</span>
+              </label>
+              <label class="coffee-radio-pill">
+                <input type="radio" name="sweetness" value="Pouco açúcar">
+                <span>Pouco açúcar</span>
+              </label>
+              <label class="coffee-radio-pill">
+                <input type="radio" name="sweetness" value="Adoçado">
+                <span>Adoçado</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="details-purchase-bar">
+            <div class="quantity-selector details-qty">
+              <button type="button" id="detail-qty-dec" class="btn-qty" aria-label="Diminuir quantidade">-</button>
+              <input
+                type="number"
+                id="detail-qty-input"
+                class="qty-input"
+                value="1"
+                min="1"
+                max="10"
+                aria-label="Quantidade do produto"
+              >
+              <button type="button" id="detail-qty-inc" class="btn-qty" aria-label="Aumentar quantidade">+</button>
+            </div>
+
+            <button type="button" id="detail-add-btn" class="btn-primary">
+              Adicionar ao carrinho
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TELA 3: PREFERÊNCIAS DE ACESSIBILIDADE (Accessibility View)
+         ===================================================================== -->
+    <section id="view-accessibility" class="view-section a11y-view" aria-labelledby="a11y-view-title" hidden>
+      <div class="view-topbar">
+        <button type="button" class="btn-back" data-back-menu>
+          <svg class="ui-svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+          <span>Voltar ao menu</span>
+        </button>
+      </div>
+
+      <header class="a11y-view-header">
+        <h1 id="a11y-view-title" class="a11y-view-title">Preferências de Acessibilidade</h1>
+        <p class="a11y-view-subtitle">
+          Ajuste leitura, contraste, movimento e navegação por teclado em tempo real.
+        </p>
+      </header>
+
+      <div class="a11y-layout">
+        <div class="a11y-controls-card">
+          <fieldset class="a11y-group">
+            <legend class="a11y-group-title">
+              <svg class="ui-svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7V5h16v2M12 5v14M9 19h6" />
+              </svg>
+              <span>Tamanho do texto</span>
+            </legend>
+            <div class="text-size-options">
+              <label class="coffee-radio-pill">
+                <input type="radio" name="text-size" value="default" checked>
+                <span>Padrão</span>
+              </label>
+              <label class="coffee-radio-pill">
+                <input type="radio" name="text-size" value="large">
+                <span>Ampliado</span>
+              </label>
+              <label class="coffee-radio-pill">
+                <input type="radio" name="text-size" value="extra">
+                <span>Extra</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="a11y-toggles-list">
+            <label class="a11y-toggle-item">
+              <span class="a11y-toggle-info">
+                <svg class="ui-svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <span>
+                  <strong>Espaçamento confortável</strong>
+                  <small>Aumenta a altura de linha e o respiro entre blocos de texto.</small>
+                </span>
+              </span>
+              <input type="checkbox" class="coffee-switch" data-a11y-setting="comfortableSpacing">
+            </label>
+
+            <label class="a11y-toggle-item">
+              <span class="a11y-toggle-info">
+                <svg class="ui-svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+                </svg>
+                <span>
+                  <strong>Modo escuro</strong>
+                  <small>Superfície espresso profundo para ambientes com pouca luz.</small>
+                </span>
+              </span>
+              <input type="checkbox" class="coffee-switch" data-a11y-setting="darkMode">
+            </label>
+
+            <label class="a11y-toggle-item">
+              <span class="a11y-toggle-info">
+                <svg class="ui-svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 3a9 9 0 0 1 0 18V3z" fill="currentColor" stroke="none" />
+                </svg>
+                <span>
+                  <strong>Alto contraste</strong>
+                  <small>Reforça contornos e separa elementos com máximo contraste.</small>
+                </span>
+              </span>
+              <input type="checkbox" class="coffee-switch" data-a11y-setting="highContrast">
+            </label>
+
+            <label class="a11y-toggle-item">
+              <span class="a11y-toggle-info">
+                <svg class="ui-svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M5 5l14 14" />
+                </svg>
+                <span>
+                  <strong>Reduzir movimento</strong>
+                  <small>Desativa transições e ampliações animadas nas imagens.</small>
+                </span>
+              </span>
+              <input type="checkbox" class="coffee-switch" data-a11y-setting="reducedMotion">
+            </label>
+
+            <label class="a11y-toggle-item">
+              <span class="a11y-toggle-info">
+                <svg class="ui-svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="2" y="5" width="20" height="14" rx="2" />
+                  <path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M8 16h8" />
+                </svg>
+                <span>
+                  <strong>Foco de teclado reforçado</strong>
+                  <small>Destaca o contorno de foco ao navegar com a tecla Tab.</small>
+                </span>
+              </span>
+              <input type="checkbox" class="coffee-switch" data-a11y-setting="strongFocus">
+            </label>
+          </div>
+
+          <button type="button" id="a11y-reset-btn" class="btn-secondary btn-block">
+            Restaurar padrão
+          </button>
+        </div>
+
+        <aside class="a11y-preview-card" aria-label="Pré-visualização em tempo real">
+          <span class="preview-badge">Pré-visualização em tempo real</span>
+          <h2 class="preview-heading">Café Preto Artesanal</h2>
+          <p class="preview-body">
+            Este bloco reflete imediatamente suas escolhas de escala tipográfica, espaçamento, contraste e foco.
+          </p>
+          <div class="preview-meta">
+            <span>Torra Média • 180 ml</span>
+            <strong>R$ 5,00</strong>
+          </div>
+          <button type="button" class="btn-primary btn-block">
+            Botão de exemplo interativo
+          </button>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <img src="doiscafeslogo.svg" alt="Dois Cafés" class="logo-svg">
+      </div>
+      <p>&copy; 2026 Dois Cafés. Acessibilidade levada a sério. Feito com 🤎.</p>
+    </div>
+  </footer>
+
+  <dialog id="cart-modal" class="cart-dialog" aria-labelledby="cart-modal-title">
+    <div class="cart-dialog-header">
+      <h2 id="cart-modal-title">Seu Pedido</h2>
+      <button type="button" class="btn-close" aria-label="Fechar carrinho">
+        <svg class="ui-svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="cart-dialog-content">
+      <p class="empty-cart-msg">Seu carrinho está vazio.</p>
+    </div>
+    <div class="cart-dialog-footer">
+      <div class="cart-total">Total: <span>R$ 0,00</span></div>
+      <button type="button" id="checkout-btn" class="btn-primary btn-block" disabled>
+        Finalizar Pedido
+      </button>
+    </div>
+  </dialog>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
