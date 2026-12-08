@@ -125,10 +125,6 @@
 
   <main class="container">
     <div id="status-toast" class="status-toast" role="status" aria-live="polite" hidden></div>
-
-    <!-- =====================================================================
-         TELA 1: MENU (Dois Cafés — Menu)
-         ===================================================================== -->
     <div id="view-menu" class="view-section">
       <section id="home" class="hero">
         <h1 class="hero-title">A simplicidade do café perfeito.</h1>
@@ -139,13 +135,13 @@
         <h2 id="menu-title" class="sr-only">Nosso Menu</h2>
 
         <div class="menu-grid">
-          <!-- Card 1: Café Preto -->
           <article class="product-card" data-product-id="cafe-preto">
             <div class="product-image-container">
               <img
                 src="images/cafe.jpeg"
                 width="420"
                 height="230"
+                fetchpriority="high"
                 alt="Xícara preta com café preto ao lado de uma xícara com café com leite sobre mesa de madeira"
                 class="product-img"
               >
