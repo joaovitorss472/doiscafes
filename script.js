@@ -50,7 +50,7 @@
       fullDesc:
         "Grãos selecionados 100% arábica, torra média equilibrada e extração limpa que preserva notas naturais de chocolate e caramelo.",
       image: "cafepreto.png",
-      fallbackImage: "cafe.jpeg",
+      fallbackImage: "cafe.webp",
       alt: "Xícara preta minimalista com café preto recém-coado sobre mesa de madeira",
       origin: "Sul de Minas, Brasil",
       roast: "Média Artesanal",
